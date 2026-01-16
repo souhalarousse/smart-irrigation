@@ -1,0 +1,49 @@
+<div class="page-header">
+  <div>
+    <h2>Mesures</h2>
+    <p>Historique des dernières mesures pour un capteur.</p>
+  </div>
+
+  <select
+    class="selector"
+    [value]="selectedCapteurId"
+    (change)="onSelectCapteur($event)"
+    [disabled]="loadingCapteurs"
+  >
+    <option *ngIf="loadingCapteurs" value="">Chargement des capteurs...</option>
+    <option *ngFor="let c of capteurs" [value]="c.id">
+      Capteur #{{ c.id }} - {{ c.type }} ({{ c.localisation }})
+    </option>
+  </select>
+</div>
+
+<div class="card">
+  <div *ngIf="loadingMesures" style="padding: 2rem; text-align: center;">
+    Chargement des mesures...
+  </div>
+  
+  <table *ngIf="!loadingMesures && mesures.length > 0">
+    <thead>
+    <tr>
+      <th>Date</th>
+      <th>Valeur</th>
+      <th>Unité</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let m of mesures; trackBy: trackByMesureId">
+      <td>{{ m.dateMesure | date:'short' }}</td>
+      <td>{{ m.valeur }}</td>
+      <td>{{ m.unite }}</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loadingMesures && mesures.length === 0 && selectedCapteurId" style="padding: 2rem; text-align: center;">
+    <p>Aucune mesure disponible pour ce capteur.</p>
+  </div>
+  
+  <div *ngIf="!loadingMesures && !selectedCapteurId" style="padding: 2rem; text-align: center;">
+    <p>Veuillez sélectionner un capteur.</p>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">💧</span>
+            <span class="logo-text">Smart Irrigation</span>
+        </div>
+
+        <nav class="nav">
+            <a
+                    *ngFor="let item of navItems"
+                    [routerLink]="item.path"
+                    routerLinkActive="active"
+                    class="nav-item"
+            >
+                <span class="nav-icon">{{ item.icon }}</span>
+                <span>{{ item.label }}</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="topbar-title">Tableau de bord</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="chip chip-green">En ligne</div>
+            </div>
+        </header>
+
+        <main class="content">
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+</div>

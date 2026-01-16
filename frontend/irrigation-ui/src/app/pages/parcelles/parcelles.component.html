@@ -1,0 +1,38 @@
+<div class="page-header">
+    <div>
+        <h2>Parcelles</h2>
+        <p>Configuration des parcelles surveillées.</p>
+    </div>
+</div>
+
+<div class="card">
+    <div *ngIf="loading" style="padding: 2rem; text-align: center;">
+        Chargement des parcelles...
+    </div>
+    
+    <div *ngIf="error" style="padding: 1rem; background: #fee; color: #c00; border: 1px solid #c00; margin: 1rem 0;">
+        {{ error }}
+    </div>
+    
+    <table *ngIf="!loading">
+        <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Superficie (ha)</th>
+            <th>Seuil min (%)</th>
+            <th>Seuil max (%)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngIf="!loading && parcelles.length === 0">
+            <td colspan="4" style="text-align: center; padding: 2rem;">Aucune parcelle disponible</td>
+        </tr>
+        <tr *ngFor="let p of parcelles; trackBy: trackByParcelleId">
+            <td>{{ p.nom }}</td>
+            <td>{{ p.superficie }}</td>
+            <td>{{ p.seuilHumiditeMin }}</td>
+            <td>{{ p.seuilHumiditeMax }}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>

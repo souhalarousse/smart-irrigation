@@ -1,0 +1,72 @@
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 20px;
+}
+
+.card {
+    background: rgba(10, 10, 20, 0.9);
+    border-radius: 16px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.card h2 {
+    font-size: 1rem;
+    margin: 0 0 12px;
+    color: #e8f4ff;
+}
+
+.stats-row {
+    display: flex;
+    gap: 16px;
+}
+
+.stat {
+    flex: 1;
+    background: radial-gradient(circle at top, #123, #050814);
+    border-radius: 14px;
+    padding: 12px;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #9ea7c0;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.stat-value.green {
+    color: #7dffb2;
+}
+
+.stat-value.red {
+    color: #ff7676;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+th, td {
+    padding: 8px 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+th {
+    text-align: left;
+    color: #9ea7c0;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,47 @@
+<div class="grid">
+    <div *ngIf="loading" class="card" style="grid-column: 1 / -1;">
+        <p>Chargement des données...</p>
+    </div>
+    
+    <section class="card stats" *ngIf="!loading">
+        <h2>Résumé des capteurs</h2>
+        <div class="stats-row">
+            <div class="stat">
+                <div class="stat-label">Capteurs total</div>
+                <div class="stat-value">{{ capteurs.length }}</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Actifs</div>
+                <div class="stat-value green">{{ actifCount }}</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Inactifs</div>
+                <div class="stat-value red">{{ inactifCount }}</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card" *ngIf="!loading && lastMesures.length > 0">
+        <h2>Dernières mesures (capteur #{{ lastMesures[0]?.capteurId }})</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th>Valeur</th>
+                <th>Unité</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let m of lastMesures; trackBy: trackByMesureId">
+                <td>{{ m.dateMesure | date:'short' }}</td>
+                <td>{{ m.valeur }}</td>
+                <td>{{ m.unite }}</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <section class="card" *ngIf="!loading && capteurs.length === 0">
+        <p>Aucun capteur disponible. Utilisez le script <code>./scripts/add-test-data.sh</code> pour ajouter des données de test.</p>
+    </section>
+</div>

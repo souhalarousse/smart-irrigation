@@ -1,0 +1,13 @@
+.git
+.gitignore
+.gitattributes
+.DS_Store
+.idea
+.vscode
+*.md
+README.md
+readme.md
+.cursor
+debug.log
+*.log
+

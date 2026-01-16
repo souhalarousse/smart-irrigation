@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:/data/capteursdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+
+  jpa:
+    show-sql: false
+
+  h2:
+    console:
+      enabled: false
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka-service:9092}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://discovery-server:8761/eureka/}
+  instance:
+    hostname: capteurs-service
+    prefer-ip-address: false

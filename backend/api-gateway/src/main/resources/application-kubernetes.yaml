@@ -1,0 +1,67 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+          lower-case-service-id: true
+      
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+              - PATCH
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+      
+      server:
+        webflux:
+          routes:
+            - id: capteurs-route
+              uri: lb://capteurs-service
+              predicates:
+                - Path=/api/capteurs/**
+
+            - id: mesures-route
+              uri: lb://capteurs-service
+              predicates:
+                - Path=/api/mesures/**
+
+            - id: parcelles-route
+              uri: lb://irrigation-service
+              predicates:
+                - Path=/api/parcelles/**
+
+            - id: irrigations-route
+              uri: lb://irrigation-service
+              predicates:
+                - Path=/api/irrigations/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://discovery-server:8761/eureka/}
+  instance:
+    hostname: api-gateway
+    prefer-ip-address: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: gateway,health,info
+

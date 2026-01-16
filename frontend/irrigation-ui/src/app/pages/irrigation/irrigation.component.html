@@ -1,0 +1,40 @@
+<div class="page-header">
+    <div>
+        <h2>Actions d'irrigation</h2>
+        <p>Historique des arrosages déclenchés automatiquement.</p>
+    </div>
+</div>
+
+<div class="card">
+    <div *ngIf="error" style="padding: 1rem; background: #fee; color: #c00; border: 1px solid #c00; margin: 1rem 0;">
+        {{ error }}
+    </div>
+    
+    <div *ngIf="loadingActions" style="padding: 2rem; text-align: center;">
+        Chargement des actions d'irrigation...
+    </div>
+    
+    <table *ngIf="!loadingActions">
+        <thead>
+        <tr>
+            <th>Parcelle</th>
+            <th>Date début</th>
+            <th>Durée (min)</th>
+            <th>Volume (L)</th>
+            <th>Statut</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngIf="!loadingActions && actions.length === 0">
+            <td colspan="5" style="text-align: center; padding: 2rem;">Aucune action d'irrigation disponible</td>
+        </tr>
+        <tr *ngFor="let a of actions; trackBy: trackByActionId">
+            <td>#{{ a.parcelleId }}</td>
+            <td>{{ a.dateDebut | date:'short' }}</td>
+            <td>{{ a.duree }}</td>
+            <td>{{ a.volumeEau }}</td>
+            <td>{{ a.statut }}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>

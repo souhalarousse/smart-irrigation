@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: capteurs-service
+  namespace: irrigation-system
+  labels:
+    app: capteurs-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: capteurs-service
+  template:
+    metadata:
+      labels:
+        app: capteurs-service
+    spec:
+      containers:
+        - name: capteurs-service
+          image: irrigation/capteurs-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+              name: http
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "kubernetes"
+            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+              value: "http://discovery-server:8761/eureka/"
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              value: "kafka-service:9092"
+          volumeMounts:
+            - name: capteurs-data
+              mountPath: /data
+          livenessProbe:
+            tcpSocket:
+              port: 8081
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+          readinessProbe:
+            tcpSocket:
+              port: 8081
+            initialDelaySeconds: 30
+            periodSeconds: 5
+            timeoutSeconds: 1
+            failureThreshold: 3
+          # resources:
+          #   requests:
+          #     memory: "256Mi"
+          #     cpu: "200m"
+          #   limits:
+          #     memory: "512Mi"
+          #     cpu: "500m"
+      volumes:
+        - name: capteurs-data
+          persistentVolumeClaim:
+            claimName: capteurs-data-pvc
